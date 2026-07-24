@@ -7,7 +7,7 @@ from Guerreiro import Guerreiro;
 from Mago import Mago;
 from Arqueiro import Arqueiro;
 from Inimigo import Inimigo;
-from habilidadesDefinitivas import cura, ataqueVenenoso;
+from habilidadesDefinitivas import Cura, AtaqueVenenoso;
 
 
 def limpar() -> None:
@@ -35,21 +35,21 @@ def main():
     # Polimorfismo e Gambiarra
     if classe == "1":
         heroi = Guerreiro(nome, 150, 150, 30);
-        especial = cura();
+        especial = Cura();
     elif classe == "2":
         heroi = Mago(nome, 80, 80, 100);
-        especial = ataqueVenenoso();
+        especial = AtaqueVenenoso();
     elif classe == "3":
         heroi = Arqueiro(nome, 110, 110, 10);
-        especial = cura();
+        especial = Cura();
     elif classe == "4":
         heroi = Guerreiro("ROBSON", sys.maxsize-1, sys.maxsize-1, sys.maxsize-1);
-        especial = ataqueVenenoso();
+        especial = AtaqueVenenoso();
         print("\n[SISTEMA] VOCÊ SE TORNOU O ROBSON. O JOGO PERDEU O SENTIDO.");
     else:
         print("\nDigitou errado... vou te dar o Guerreiro padrão porque o dev é preguiçoso.");
         heroi = Guerreiro(nome, 100, 100, 20);
-        especial = cura();
+        especial = Cura();
         simulandoLentidaoDoPython();
 
     lista_inimigos = [
@@ -95,7 +95,7 @@ def main():
             # Mecânica troll 
             if random.random() < 0.2: 
                 print("\nVariável de vida do inimigo virou uma String do nada, ele recuperou 10 de vida.");
-                vilao.curar(10) if hasattr(vilao, 'curar') else None; 
+                vilao.Curar(10) if hasattr(vilao, 'curar') else None; 
         input("\nAperte ENTER para o próximo turno: ");
         turno += 1;
 
